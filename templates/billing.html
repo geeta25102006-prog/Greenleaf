@@ -1,0 +1,48 @@
+<h2>Billing</h2>
+
+<form method="POST">
+    <div id="items">
+        <div class="item-row">
+            <select name="product_id">
+                {% for p in products %}
+                <option value="{{ p['product_id'] }}">{{ p['name'] }} - Rs.{{ p['price'] }} (Stock: {{ p['stock_qty'] }})</option>
+                {% endfor %}
+            </select>
+            <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+            <button type="button" onclick="removeItem(this)">Remove</button>
+            <br><br>
+        </div>
+    </div>
+
+    <button type="button" onclick="addItem()">Add Item</button>
+    <br><br>
+
+    <label>Discount (%):</label>
+    <input type="number" name="discount" value="0" min="0" max="100">
+    <br><br>
+
+    <button type="submit">Generate Bill</button>
+</form>
+
+<br>
+{% if session.role == 'admin' %}
+<a href="/dashboard">Back to Dashboard</a> |
+{% endif %}
+<a href="/logout">Logout</a>
+<script>
+function addItem() {
+    var items = document.getElementById('items');
+    var firstRow = document.querySelector('.item-row');
+    var newRow = firstRow.cloneNode(true);
+    newRow.querySelector('input').value = '';
+    items.appendChild(newRow);
+}
+function removeItem(button) {
+    var rows = document.querySelectorAll('.item-row');
+    if (rows.length > 1) {
+        button.parentElement.remove();
+    } else {
+        alert('At least one item is required.');
+    }
+}
+</script>

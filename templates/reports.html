@@ -1,0 +1,51 @@
+<h2>Sales Reports</h2>
+
+<h3>Total Sales: Rs. {{ total_sales }}</h3>
+<h3>Total Orders: {{ total_orders }}</h3>
+<h3>Average Bill Value: Rs. {{ average_bill }}</h3>
+
+<h3>Daily Sales (Last 7 Days):</h3>
+{% for d in daily_sales %}
+<p>{{ d['sale_date'] }} - Bills: {{ d['bills'] }} - Rs. {{ d['total'] }}</p>
+{% endfor %}
+
+<h3>Monthly Sales:</h3>
+{% for m in monthly_sales %}
+<p>{{ m['month'] }} - Bills: {{ m['bills'] }} - Rs. {{ m['total'] }}</p>
+{% endfor %}
+
+<h3>Top 10 Selling Products:</h3>
+{% for p in top_products %}
+<p>{{ p['name'] }} - Sold: {{ p['total_qty'] }}</p>
+{% endfor %}
+
+<h3>Slow-Moving Products (Last 30 Days):</h3>
+{% for p in slow_products %}
+<p>{{ p['name'] }} - Sold: {{ p['total_qty'] }}</p>
+{% endfor %}
+
+<h3>Category Wise Sales:</h3>
+{% for c in category_sales %}
+<p>{{ c['category'] }} - Rs. {{ c['total'] }}</p>
+{% endfor %}
+
+<h3>Category Sales Chart:</h3>
+<div style="width:700px; height:350px;">
+<canvas id="categoryChart"></canvas>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById('categoryChart'), {
+    type: 'bar',
+    data: {
+        labels: [{% for c in category_sales %}'{{c['category']}}',{% endfor %}],
+        datasets: [{
+            label: 'Category Sales (Rs.)',
+            data: [{% for c in category_sales %}{{ c['total'] }},{% endfor %}]
+        }]
+    }
+});
+</script>
+
+<br>
+<a href="/dashboard">Back to Dashboard</a>

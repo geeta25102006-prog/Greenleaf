@@ -1,0 +1,28 @@
+<h2>Dashboard</h2>
+<h3>Today's Sale: Rs. {{ total_sale }}</h3>
+
+<a href="/add_product">Add Product</a> | <a href="/billing">Billing</a> | <a href="/suppliers">Suppliers</a> | <a href="/reports">Reports</a> | <a href="/import_csv">Import CSV</a> | <a href="/export_csv">Export CSV</a> | <a href="/logout">Logout</a>
+
+<br><br>
+
+<form method="GET">
+  <input type="text" name="search" placeholder="Search product...">
+  <button type="submit">Search</button>
+</form>
+
+<h3>Low Stock Alert:</h3>
+{% for p in low_stock %}
+<p style="color:red">{{ p['name'] }} - Only {{ p['stock_qty'] }} left!</p>
+{% endfor %}
+
+<h3>Near Expiry Alert (15 days):</h3>
+{% for p in expiry %}
+<p style="color:orange">{{ p['name'] }} - Expiry: {{ p['expiry_date'] }}</p>
+{% endfor %}
+
+<h3>All Products:</h3>
+{% for p in products %}
+<p>{{ p['name'] }} - Rs.{{ p['price'] }} - Stock: {{ p['stock_qty'] }}
+<a href="/edit/{{ p['product_id'] }}">Edit</a> |
+<a href="/delete/{{ p['product_id'] }}">Delete</a></p>
+{% endfor %}

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Edit Supplier</title></head>
+<body>
+<h2>Edit Supplier</h2>
+<form method="POST">
+  <input name="name" value="{{ s.name }}" required><br><br>
+  <input name="phone" value="{{ s.phone or '' }}"><br><br>
+  <input name="address" value="{{ s.address or '' }}"><br><br>
+  <button type="submit">Update</button>
+</form>
+<br>
+<a href="/suppliers">Back</a>
+</body>
+</html>
