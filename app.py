@@ -142,7 +142,7 @@ def billing():
         total = subtotal - discount_amount
         conn.execute("INSERT INTO sales (total_amount, sale_date) VALUES (?, date('now'))", (total,))
         sale_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
-        bill_html = f"<h2>Bill No: {sale_id}</h2>"
+        bill_html = f"<link rel='stylesheet' href='/static/style.css'><h2>Bill No: {sale_id}</h2>"
         for product, qty, amount in bill_items:
             conn.execute("INSERT INTO sale_items (sale_id, product_id, quantity, price) VALUES (?, ?, ?, ?)", (sale_id, product['product_id'], qty, product['price']))
             conn.execute("UPDATE products SET stock_qty = stock_qty - ? WHERE product_id=?", (qty, product['product_id']))
