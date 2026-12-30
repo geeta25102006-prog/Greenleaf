@@ -13,3 +13,10 @@ table { width: 100%; background: white; border-collapse: collapse; border-radius
 th { background: #2d6a4f; color: white; padding: 12px; text-align: left; }
 td { padding: 11px 12px; border-bottom: 1px solid #e3f0e7; }
 tr:hover { background: #f0faf3; }
+.remove-btn {
+    background-color: #e53935 !important;
+}
+
+.remove-btn:hover {
+    background-color: #c62828 !important;
+}
